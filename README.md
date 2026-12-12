@@ -2,7 +2,7 @@
 tetris, but in your terminal
 
 ## installation instructions
-if the .exe file does not run, you need to recompile using a c compiler. start by downloading termitris.c, them
+if the .exe file does not run, you need to recompile using a c compiler. start by downloading termitris.c, then
 
 ### using gcc
 ```bash
