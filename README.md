@@ -5,11 +5,11 @@ tetris, but in your terminal
 if the .exe file does not run, you need to recompile using a c compiler. start by downloading termitris.c, them
 
 ### using gcc
-'''
+'''bash
 gcc -o termitris termitris.c
 '''
 ### using clang
-'''
+'''bash
 clang termitris.c -o termitris
 '''
 
