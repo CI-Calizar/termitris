@@ -38,11 +38,11 @@ static const char shapes[7][4][4][5] = {
         {"555.","..5.","....","...."},
         {".5..",".5..","55..","...."}
     },
-    {
+{
         {"....",".66.","66..","...."},
-        {"....","..6.",".66.",".6.."},
+        {"....",".6..",".66.","..6."},
         {"....",".66.","66..","...."},
-        {"....","..6.",".66.",".6.."}
+        {"....",".6..",".66.","..6."}
     },
     {
         {"..7.","777.","....","...."},
@@ -230,7 +230,10 @@ static int read_key(void) {
             if (ch == 'a' || ch == 'A' || vk == VK_LEFT) result |= 1;
             if (ch == 'd' || ch == 'D' || vk == VK_RIGHT) result |= 2;
             if (ch == 's' || ch == 'S' || vk == VK_DOWN) result |= 4;
-            if (ch == 'w' || ch == 'W' || ch == ' ' || vk == VK_UP) result |= 8;
+            if ((ch == 'w' || ch == 'W' || ch == ' ' || vk == VK_UP) &&
+                rec.Event.KeyEvent.wRepeatCount <= 1) {
+                result |= 8;
+            }
             if (ch == 'q' || ch == 'Q' || vk == VK_ESCAPE) result |= 16;
         }
         if (!GetNumberOfConsoleInputEvents(h, &count)) break;
